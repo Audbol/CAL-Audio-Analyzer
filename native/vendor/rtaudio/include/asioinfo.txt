@@ -1,3 +1,16 @@
-The Steinberg ASIO SDK and licensing agreement can be found at:
+The Steinberg ASIO SDK files in this folder are from ASIO SDK 2.3.4 (2025-10-15),
+downloaded from https://www.steinberg.net/developers/ (https://www.steinberg.net/asiosdk).
 
-- https://www.steinberg.net/developers/
+Licensing:
+- asio.cpp, asio.h, asiodrvr.h, asiosys.h, iasiodrv.h: Steinberg ASIO License or, alternatively,
+  the GNU General Public License version 3 (see LICENSE.txt). CAL Audio Analyzer uses them under
+  the GPL version 3.
+- asiodrivers.cpp, asiodrivers.h, ginclude.h, asiolist.cpp, asiolist.h: BSD 3-clause licence,
+  in each file's header.
+- iasiothiscallresolver.cpp / .h: by Ross Bencina and others, public domain (see the header).
+
+Changes from the SDK originals (all from RtAudio): the UNICODE registry lookup and COM
+initialisation in asiolist.cpp / asiolist.h, a null check in asio.cpp (by Axel Holzinger),
+and spelling fixes in comments in asio.h.
+
+"ASIO" is a trademark of Steinberg Media Technologies GmbH.

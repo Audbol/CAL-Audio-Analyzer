@@ -222,3 +222,9 @@ The end-to-end test checks that the delay finder recovers the virtual room's 12.
 ## Browser notes
 
 Works best in Chromium-based browsers (Chrome, Edge) and Firefox. Microphone access requires HTTPS or `localhost`. Multichannel interfaces expose as many input channels as the browser and driver allow. Echo cancellation, noise suppression and automatic gain control are disabled automatically for measurement accuracy.
+
+## Licence
+
+CAL Audio Analyzer is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but without any warranty; see [LICENSE](LICENSE) for details.
+
+The components it includes keep their own licences, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (regenerate with `npm run notices` after changing dependencies). The Windows build uses the Steinberg ASIO SDK under its GPL version 3 option; see [native/vendor/rtaudio/include/asioinfo.txt](native/vendor/rtaudio/include/asioinfo.txt). ASIO is a trademark of Steinberg Media Technologies GmbH.

@@ -25,7 +25,8 @@
     "test:stress": "vite build && node tests/e2e/stress.mjs",
     "build:host": "vite build -c vite.native.config.ts",
     "build:native": "node-gyp rebuild --directory native && node scripts/stage-native.mjs",
-    "test:native": "vite build && vite build -c vite.native.config.ts && vitest run tests/native.test.ts && xvfb-run -a node tests/e2e/electron-native.mjs"
+    "test:native": "vite build && vite build -c vite.native.config.ts && vitest run tests/native.test.ts && xvfb-run -a node tests/e2e/electron-native.mjs",
+    "notices": "node scripts/notices.mjs"
   },
   "devDependencies": {
     "@types/qrcode": "^1.5.6",
@@ -42,6 +43,7 @@
   "main": "electron/main.cjs",
   "productName": "CAL Audio Analyzer",
   "author": "CAL Audio Analyzer contributors",
+  "license": "GPL-3.0-or-later",
   "build": {
     "appId": "com.cal.audioanalyzer",
     "productName": "CAL Audio Analyzer",
@@ -60,6 +62,10 @@
       "dist-electron/**/*",
       "native/prebuilt/**/cal_audio.node",
       "electron/updater.cjs"
+    ],
+    "extraResources": [
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.md"
     ],
     "asar": true,
     "win": {

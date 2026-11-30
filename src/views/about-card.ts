@@ -3,6 +3,8 @@ import { h, icon } from '../ui/dom';
 import { desktopBridge } from '../remote/host';
 import { showWhatsNew } from '../ui/whats-new';
 
+const REPO = 'https://github.com/Audbol/CAL-Audio-Analyzer';
+
 export interface UpdateState {
   status: 'unsupported' | 'idle' | 'checking' | 'current' | 'available' | 'downloading' | 'ready' | 'error';
   version: string | null;
@@ -36,7 +38,10 @@ export class AboutCard {
       void bridge?.setAuto(auto.checked).then((st) => this.show(st));
     });
     const whatsNew = h('button', { class: 'btn small ghost', onclick: () => showWhatsNew(app) }, 'What’s new');
-    this.el.append(h('h4', {}, icon('info', 15), ' About'), h('p', {}, h('b', {}, `CAL Audio Analyzer ${__APP_VERSION__}`)), this.status);
+    // GPLv3 §5(d): the interactive user interface shows the licence notice
+    const link = (file: string, label: string) => h('a', { href: `${REPO}/blob/HEAD/${file}`, target: '_blank', rel: 'noopener' }, label);
+    const licence = h('p', { class: 'small' }, 'Free software under the GNU General Public License version 3 or later, with no warranty. ', link('LICENSE', 'Licence'), ' · ', link('THIRD-PARTY-NOTICES.md', 'Third-party notices'), ' · ', h('a', { href: REPO, target: '_blank', rel: 'noopener' }, 'Source code'));
+    this.el.append(h('h4', {}, icon('info', 15), ' About'), h('p', {}, h('b', {}, `CAL Audio Analyzer ${__APP_VERSION__}`)), licence, this.status);
     if (bridge) {
       this.el.append(
         h('label', { class: 'cmp-check', title: 'Off: the app only looks for a new version when you press Check for updates' }, auto, 'Check for updates automatically (only tells you; nothing is downloaded or installed without you)'),
