@@ -11,6 +11,11 @@ A professional, real-time **sound system and room acoustics analyzer** that runs
 
 **[⬇ Download the latest version for Windows, macOS or Linux](https://github.com/Audbol/CAL-Audio-Analyzer/releases/latest)** · **[📖 User guide](docs/user-guide.md)** · **[What's new](docs/release-notes.md)**
 
+> **CAL Audio Analyzer 3** is the next version, rebuilt as a native app for Windows, macOS, Linux and Android:
+> [its releases](https://github.com/Audbol/CAL-Audio-Analyzer-RS/releases). It installs beside 2.x. To take your
+> settings, microphones and calibrations, presets, themes, traces and songs along: in 2.x, *Tools* → *About & data* →
+> *Export all data*; then in version 3, *Tools* → *About & data* → *Import from 2.x*. Version 2 gets fixes only.
+
 New to the app? The **[user guide](docs/user-guide.md)** walks you through installing, connecting your equipment, calibrating microphones, tuning, alignment, room measurements, noise logging and remote access, in plain language with screenshots.
 
 ![Transfer function: magnitude with coherence in a band across the top, and phase below](docs/screenshot-live.png)

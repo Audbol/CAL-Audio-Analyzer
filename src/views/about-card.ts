@@ -41,7 +41,9 @@ export class AboutCard {
     // GPLv3 §5(d): the interactive user interface shows the licence notice
     const link = (file: string, label: string) => h('a', { href: `${REPO}/blob/HEAD/${file}`, target: '_blank', rel: 'noopener' }, label);
     const licence = h('p', { class: 'small' }, 'Free software under the GNU General Public License version 3 or later, with no warranty. ', link('LICENSE', 'Licence'), ' · ', link('THIRD-PARTY-NOTICES.md', 'Third-party notices'), ' · ', h('a', { href: REPO, target: '_blank', rel: 'noopener' }, 'Source code'));
-    this.el.append(h('h4', {}, icon('info', 15), ' About'), h('p', {}, h('b', {}, `CAL Audio Analyzer ${__APP_VERSION__}`)), licence, this.status);
+    // Version 3 is a separate app (2.x can't install it): where it is, and how the data moves over
+    const next = h('p', { class: 'small' }, 'CAL Audio Analyzer 3, rebuilt as a native app, is ', h('a', { href: 'https://github.com/Audbol/CAL-Audio-Analyzer-RS/releases', target: '_blank', rel: 'noopener' }, 'on its own releases page'), '. To take everything along, use Export all data below, then Import from 2.x in version 3.');
+    this.el.append(h('h4', {}, icon('info', 15), ' About'), h('p', {}, h('b', {}, `CAL Audio Analyzer ${__APP_VERSION__}`)), licence, next, this.status);
     if (bridge) {
       this.el.append(
         h('label', { class: 'cmp-check', title: 'Off: the app only looks for a new version when you press Check for updates' }, auto, 'Check for updates automatically (only tells you; nothing is downloaded or installed without you)'),

@@ -15,6 +15,7 @@ import { AirCard } from './air-card';
 import { modal } from '../ui/dialogs';
 import { applySession, buildSession, downloadText, parseSession, sessionFileName, type SessionFile } from '../session';
 import { replaceSettings } from '../state';
+import { exportAllData } from '../export-all';
 import { DEFAULT_PROFILES, resetToProfile } from '../defaults';
 
 /** Tools sections: one at a time, picked from the list on the left (a row of chips on small screens). */
@@ -184,6 +185,7 @@ export class ToolsView implements View {
       { class: 'tool-card' },
       h('h4', {}, icon('trash', 15), ' Data'),
       h('p', { class: 'dim small' }, 'Settings and traces are stored locally in this browser only.'),
+      this.exportRow(),
       h('div', { class: 'row gap8' }, h('button', { class: 'btn small ghost', onclick: () => { if (confirm('Delete all stored traces?')) this.app.traces.clear(); } }, 'Delete all traces'), h('button', { class: 'btn small ghost', title: 'Everything back to the first start, including microphones, calibration and remote access', onclick: () => { if (confirm('Reset ALL settings, including microphones, calibrations and remote access, to the first start?')) { replaceSettings(null); location.reload(); } } }, 'Reset all settings')),
       this.resetRow(),
     );
@@ -434,6 +436,22 @@ export class ToolsView implements View {
   }
 
   /** Reset the analysis and display settings to a profile, keeping the setup (mics, calibration, inputs, remote). */
+  /** Everything in one file, for CAL Audio Analyzer 3 (Tools → About & data → Import from 2.x). */
+  private exportRow(): HTMLElement {
+    const withSongs = h('input', { type: 'checkbox', checked: true }) as HTMLInputElement;
+    const btn = h('button', { class: 'btn small', title: 'Settings, microphones and calibrations, presets, workspaces, themes, traces and the noise log in one file' }, 'Export all data…') as HTMLButtonElement;
+    btn.onclick = () => {
+      btn.disabled = true;
+      void exportAllData(this.app, withSongs.checked).finally(() => (btn.disabled = false));
+    };
+    return h(
+      'div',
+      { class: 'col gap4' },
+      h('div', { class: 'row gap8 wrap' }, btn, h('label', { class: 'cmp-check' }, withSongs, 'with the music playlist’s songs')),
+      h('p', { class: 'dim small' }, 'For CAL Audio Analyzer 3: there, Tools → About & data → Import from 2.x reads this file.'),
+    );
+  }
+
   private resetRow(): HTMLElement {
     let profile = DEFAULT_PROFILES[0].id;
     const sel = select(
