@@ -19,6 +19,13 @@ The builds are not code-signed yet:
 
 On first launch, choose **Explore with the demo room** to try every feature without hardware.
 
+## What's new in 2.0.6
+
+- **Moving to version 3:** *Tools → About & data → Export all data* saves the settings (microphones and
+  calibrations, presets, workspaces, themes and the rest), the traces, the noise log and, if ticked, the music
+  playlist's songs in one file. CAL Audio Analyzer 3, the native rewrite, imports it (*Tools → About & data →
+  Import from 2.x*); it installs beside 2.x. The About card links to it.
+
 ## What's new in 2.0.5
 
 - Spectrum: saved traces are drawn over the live curve, so they keep their own colour instead of being tinted and hidden by the live fill.
